@@ -34,6 +34,10 @@
     background-color: var(--color-blue-tint);
     color: var(--primary-color-dark);
     border-radius: 0.75rem;
+
+    span{
+      font-weight: 600;
+    }
   }
 
   .success {
