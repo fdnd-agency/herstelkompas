@@ -22,6 +22,29 @@
     
 
 <style>
+    article {
+        display: grid;
+        grid-template-columns: 50px minmax(0, 1fr);
+        gap: 8px;
+        width: 100%;
+        max-width: 700px;
+
+    /* mobile first */
+        .bingo-progress {
+            min-width: 0;
+        }
+        /* tablet */
+        @media (width >= 400px) {
+            grid-template-columns: 160px minmax(0, 1fr);
+            gap: 20px;
+        }
+        /* desktop */
+        @media (width >= 850px) {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+    }
+
     /* mobile first */
     .bingo-grid {
         width: max-content;
