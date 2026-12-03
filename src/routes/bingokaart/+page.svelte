@@ -21,6 +21,7 @@
 <style>
     .page-header {
         color: var(--primary-color-dark);
+        margin-bottom: 15px;
     }
 
     .bingo-form {
