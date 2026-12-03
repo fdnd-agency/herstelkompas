@@ -51,7 +51,7 @@
 			}
 	    }
 
-	
+	@supports (writing-mode: vertical-lr) {
 		progress {
 			appearance: none;
 			writing-mode: vertical-lr;
@@ -88,5 +88,5 @@
 		}
 	}
    }
-  
+  }
 </style>
