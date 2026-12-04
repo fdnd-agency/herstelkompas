@@ -2,9 +2,8 @@
 	import Activity from "$lib/components/atoms/Activity.svelte";
 	import RadioButtonGroup from "$lib/components/molecules/RadioButtonGroup.svelte";
 
-	let { activiteit, index } = $props();
+	let { activiteit, index, activityState = $bindable(0) } = $props();
 	let isOpen = $state(false);
-	let activityState = $state(0);
 </script>
 
 <div class="bingokaart state-{activityState}">
@@ -29,8 +28,8 @@
 		gap: 20px;
 		border: 1px solid var(--primary-color-dark);
 
-		width: 250px;
-		height: 200px;
+		width: 230px;
+		height: 180px;
 
 		border-radius: 5px;
 	}
