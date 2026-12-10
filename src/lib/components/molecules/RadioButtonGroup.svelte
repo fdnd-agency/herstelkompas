@@ -13,7 +13,7 @@
 	fieldset {
 		display: flex;
 		flex-direction: row;
-		gap: 15px;
+		gap: 16px;
 		align-items: center;
 		border: none;
 	}

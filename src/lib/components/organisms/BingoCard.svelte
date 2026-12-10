@@ -20,14 +20,14 @@
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
-		gap: 20px;
+		gap: 24px;
 		border: 1px solid var(--primary-color-dark);
 
 		width: 100%;
 		height: 200px;
 
-		border-radius: 5px;
-		box-shadow: 1.5px 3px 3px hsl(0deg 0% 0% / 0.25);
+		border-radius: 8px;
+		box-shadow: 0 1px 2px hsl(0deg 0% 0% / 0.1), 0 4px 6px hsl(0deg 0% 0% / 0.1);
 
 		@media (width >= 768px) {
 			width: 250px;
