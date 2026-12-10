@@ -13,6 +13,10 @@
 	</summary>
 
 	<RadioButtonGroup bind:activityState {index} />
+
+	{#if activityState > 0}
+		<ResetButton onreset={() => (activityState = 0)} />
+	{/if}
 </details>
 
 <style>
