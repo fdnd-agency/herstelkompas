@@ -3,8 +3,7 @@
 	import ResetButton from "$lib/components/atoms/ResetButton.svelte";
 	import RadioButtonGroup from "$lib/components/molecules/RadioButtonGroup.svelte";
 
-	let { activiteit, index } = $props();
-	let activityState = $state(0);
+	let { activiteit, index, activityState = $bindable(0) } = $props();
 </script>
 
 <details class="bingokaart state-{activityState}">

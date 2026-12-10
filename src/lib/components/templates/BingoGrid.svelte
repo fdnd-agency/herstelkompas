@@ -7,7 +7,7 @@
 
 <section class="bingo-grid">
     {#each activiteiten as activiteit, i}
-        <BingoCard activiteit={activiteit.label} index={i} />
+        <BingoCard activiteit={activiteit.label} activityState={activiteit.state} index={i} />
     {/each}
 </section>
 
