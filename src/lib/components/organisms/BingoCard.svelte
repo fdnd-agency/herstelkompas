@@ -3,22 +3,16 @@
 	import RadioButtonGroup from "$lib/components/molecules/RadioButtonGroup.svelte";
 
 	let { activiteit, index } = $props();
-	let isOpen = $state(false);
 	let activityState = $state(0);
 </script>
 
-<div class="bingokaart state-{activityState}">
-	<button
-		type="button"
-		onclick={() => (isOpen = !isOpen)}
-		aria-expanded={isOpen}
-		aria-controls="radiobuttons-{index}"
-	>
+<details class="bingokaart state-{activityState}">
+	<summary>
 		<Activity {activiteit} />
-	</button>
+	</summary>
 
-	<RadioButtonGroup bind:activityState {isOpen} {index} />
-</div>
+	<RadioButtonGroup bind:activityState {index} />
+</details>
 
 <style>
 	.bingokaart {
@@ -35,7 +29,7 @@
 		border-radius: 5px;
 	}
 
-	button {
+	summary {
 		width: 100%;
 		background: transparent;
 		border: none;

@@ -11,5 +11,6 @@
         font-size: var(--text-size-md);
         max-inline-size: 50ch;
         text-wrap: balance;
+        text-align: center;
     }
 </style>
