@@ -27,6 +27,7 @@
 		height: 200px;
 
 		border-radius: 5px;
+		box-shadow: 1.5px 3px 3px hsl(0deg 0% 0% / 0.25);
 
 		@media (width >= 768px) {
 			width: 250px;
