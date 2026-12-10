@@ -15,11 +15,9 @@
 		flex-direction: row;
 		gap: 16px;
 		align-items: center;
+		justify-content: center;
 		border: none;
-	}
-
-	/* Fallback bij geen Javascript*/
-	.RadioButtonGroup {
-		display: flex;
+		padding: 0;
+		margin: 0;
 	}
 </style>
