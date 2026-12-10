@@ -49,18 +49,11 @@
     /* `Niet gedaan` (value 0) — donkergrijs */
     .value-0 {
         input {
-            border-color: var(--color-neutral-dark);
+            border-color: var(--color-neutral-700);
         }
 
         input:checked {
-            background-color: var(--color-neutral-dark);
-        }
-    }
-
-    /* Verberg de `Niet gedaan`-optie wanneer JS actief is */
-    @media (scripting: enabled) {
-        .value-0 {
-            display: none;
+            background-color: var(--color-neutral-700);
         }
     }
 
