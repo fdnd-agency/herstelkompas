@@ -1,5 +1,6 @@
 <script>
 	import Activity from "$lib/components/atoms/Activity.svelte";
+	import ResetButton from "$lib/components/atoms/ResetButton.svelte";
 	import RadioButtonGroup from "$lib/components/molecules/RadioButtonGroup.svelte";
 
 	let { activiteit, index } = $props();
