@@ -21,13 +21,13 @@
 		justify-content: center;
 		align-items: center;
 		gap: 24px;
-		border: 1px solid var(--primary-color-dark);
+		border: 1px solid var(--color-neutral-500);
 
 		width: 100%;
 		height: 200px;
 
 		border-radius: 8px;
-		box-shadow: 0 1px 2px hsl(0deg 0% 0% / 0.1), 0 4px 6px hsl(0deg 0% 0% / 0.1);
+		box-shadow: 0 3px 0 hsl(0deg 0% 0% / 0.2);
 
 		@media (width >= 768px) {
 			width: 250px;

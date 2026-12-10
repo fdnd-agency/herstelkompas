@@ -12,5 +12,6 @@
         max-inline-size: 50ch;
         text-wrap: balance;
         text-align: center;
+        padding-inline: 16px;
     }
 </style>
