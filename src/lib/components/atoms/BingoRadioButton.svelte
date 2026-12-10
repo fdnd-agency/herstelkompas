@@ -10,7 +10,7 @@
 		bind:group
 		onclick={(event) => event.stopPropagation()}
 	/>
-	{label}
+	<span class="label">{label}</span>
 </label>
 
 <style>
@@ -20,6 +20,12 @@
         gap: 5px;
         align-items: center;
         border: none;
+    }
+
+    .label {
+        font: var(--font-medium);
+        color: var(--color-black);
+        font-size: var(--text-size-sm);
     }
 
     input {

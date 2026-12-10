@@ -6,7 +6,7 @@
 
 <style>
     p {
-        font: var(--font-medium);
+        font: var(--font-semibold);
         color: var(--color-black);
         font-size: var(--text-size-md);
         max-inline-size: 50ch;

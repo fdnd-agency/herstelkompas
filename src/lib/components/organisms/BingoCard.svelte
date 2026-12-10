@@ -21,13 +21,11 @@
 		justify-content: center;
 		align-items: center;
 		gap: 24px;
-		border: 1px solid var(--color-neutral-500);
 
 		width: 100%;
 		height: 200px;
 
 		border-radius: 8px;
-		box-shadow: 0 3px 0 hsl(0deg 0% 0% / 0.2);
 
 		@media (width >= 768px) {
 			width: 250px;
@@ -48,15 +46,21 @@
 	.state-0 {
 		/* niet gedaan - lichtgrijs */
 		background-color: var(--color-neutral-lighter);
+		border: 1px solid var(--color-neutral-400);
+		border-bottom: 4px solid var(--color-neutral-400);
 	}
 
 	.state-1 {
 		/* mee bezig - blauw */
 		background-color: hsl(204, 59%, 72%);
+		border: 1px solid var(--color-primary-500);
+		border-bottom: 4px solid var(--color-primary-500);
 	}
 
 	.state-2 {
 		/* gedaan - groen */
 		background-color: hsl(85, 57%, 64%);
+		border: 1px solid var(--color-green-700);
+		border-bottom: 4px solid var(--color-green-700);
 	}
 </style>
