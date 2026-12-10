@@ -23,10 +23,14 @@
 		gap: 20px;
 		border: 1px solid var(--primary-color-dark);
 
-		width: 250px;
+		width: 100%;
 		height: 200px;
 
 		border-radius: 5px;
+
+		@media (width >= 768px) {
+			width: 250px;
+		}
 	}
 
 	summary {
