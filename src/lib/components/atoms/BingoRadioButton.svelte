@@ -57,6 +57,13 @@
         }
     }
 
+    /* Verberg de `Niet gedaan` optie wanneer JS actief is */
+    @media (scripting: enabled) {
+        .value-0 {
+            display: none;
+        }
+    }
+
     /* `Mee bezig` (value 1) — donkerblauw */
     .value-1 {
         input {
