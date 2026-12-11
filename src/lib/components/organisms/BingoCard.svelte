@@ -11,7 +11,7 @@
 		<Activity {activiteit} />
 	</summary>
 
-	<RadioButtonGroup bind:activityState {index} />
+	<RadioButtonGroup bind:activityState {activiteit} {index} />
 
 	{#if activityState > 0}
 		<ResetButton onreset={() => (activityState = 0)} />
