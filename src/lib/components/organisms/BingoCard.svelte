@@ -56,7 +56,7 @@
 
 	.state-1 {
 		/* mee bezig - blauw */
-		background-color: hsl(204, 59%, 72%);
+		background-color: var(--color-primary-400);
 		border: 1px solid var(--color-primary-500);
 		border-bottom: 4px solid var(--color-primary-500);
 	}
