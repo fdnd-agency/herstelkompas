@@ -1,10 +1,10 @@
 <script>
 	import BingoRadioButton from "../atoms/BingoRadioButton.svelte";
-	let { isOpen, index, activityState = $bindable() } = $props();
+	let { index, activiteit, activityState = $bindable() } = $props();
 </script>
 
-<!-- Bij class:is-closed={!isOpen} wordt de class toegepast als in BingoCard de boolean isOpen false is -->
-<fieldset id="radiobuttons-{index}" class="RadioButtonGroup" class:is-closed={!isOpen}>
+<fieldset id="radiobuttons-{index}" class="RadioButtonGroup">
+	<legend class="visually-hidden">{activiteit}</legend>
 	<BingoRadioButton bind:group={activityState} value={0} label="Niet gedaan" {index} />
 	<BingoRadioButton bind:group={activityState} value={1} label="Mee bezig" {index} />
 	<BingoRadioButton bind:group={activityState} value={2} label="Gedaan" {index} />
@@ -14,26 +14,11 @@
 	fieldset {
 		display: flex;
 		flex-direction: row;
-		gap: 15px;
+		gap: 16px;
 		align-items: center;
+		justify-content: center;
 		border: none;
-	}
-
-	/* Fallback bij geen Javascript*/
-	.RadioButtonGroup {
-		display: flex;
-	}
-
-	/* Verbergt radiobuttons bij Javascript */
-	@media (scripting: enabled) {
-		.RadioButtonGroup.is-closed {
-			clip: rect(0 0 0 0);
-			clip-path: inset(50%);
-			height: 1px;
-			overflow: hidden;
-			position: absolute;
-			white-space: nowrap;
-			width: 1px;
-		}
+		padding: 0;
+		margin: 0;
 	}
 </style>

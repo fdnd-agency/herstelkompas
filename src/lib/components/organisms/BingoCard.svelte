@@ -1,24 +1,22 @@
 <script>
 	import Activity from "$lib/components/atoms/Activity.svelte";
+	import ResetButton from "$lib/components/atoms/ResetButton.svelte";
 	import RadioButtonGroup from "$lib/components/molecules/RadioButtonGroup.svelte";
 
-	let { activiteit, index } = $props();
-	let isOpen = $state(false);
-	let activityState = $state(0);
+	let { activiteit, index, activityState = $bindable(0) } = $props();
 </script>
 
-<div class="bingokaart state-{activityState}">
-	<button
-		type="button"
-		onclick={() => (isOpen = !isOpen)}
-		aria-expanded={isOpen}
-		aria-controls="radiobuttons-{index}"
-	>
+<details class="bingokaart state-{activityState}">
+	<summary>
 		<Activity {activiteit} />
-	</button>
+	</summary>
 
-	<RadioButtonGroup bind:activityState {isOpen} {index} />
-</div>
+	<RadioButtonGroup bind:activityState {activiteit} {index} />
+
+	{#if activityState > 0}
+		<ResetButton onreset={() => (activityState = 0)} />
+	{/if}
+</details>
 
 <style>
 	.bingokaart {
@@ -26,16 +24,19 @@
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
-		gap: 20px;
-		border: 1px solid var(--primary-color-dark);
+		gap: 24px;
 
-		width: 250px;
+		width: 100%;
 		height: 200px;
 
-		border-radius: 5px;
+		border-radius: 8px;
+
+		@media (width >= 768px) {
+			width: 250px;
+		}
 	}
 
-	button {
+	summary {
 		width: 100%;
 		background: transparent;
 		border: none;
@@ -49,15 +50,21 @@
 	.state-0 {
 		/* niet gedaan - lichtgrijs */
 		background-color: var(--color-neutral-lighter);
+		border: 1px solid var(--color-neutral-400);
+		border-bottom: 4px solid var(--color-neutral-400);
 	}
 
 	.state-1 {
 		/* mee bezig - blauw */
-		background-color: hsl(204, 59%, 72%);
+		background-color: var(--color-primary-400);
+		border: 1px solid var(--color-primary-500);
+		border-bottom: 4px solid var(--color-primary-500);
 	}
 
 	.state-2 {
 		/* gedaan - groen */
 		background-color: hsl(85, 57%, 64%);
+		border: 1px solid var(--color-green-700);
+		border-bottom: 4px solid var(--color-green-700);
 	}
 </style>
