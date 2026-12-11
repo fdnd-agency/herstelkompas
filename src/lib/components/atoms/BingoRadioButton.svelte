@@ -8,7 +8,6 @@
 		name="state-{index}"
 		{value}
 		bind:group
-		onclick={(event) => event.stopPropagation()}
 	/>
 	<span class="label">{label}</span>
 </label>
