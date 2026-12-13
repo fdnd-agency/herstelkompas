@@ -157,4 +157,5 @@ section {
   align-items: center;
   gap: 1rem;
   padding: 1.5rem 1rem;
+  span {
 </style>
