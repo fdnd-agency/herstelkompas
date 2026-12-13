@@ -145,4 +145,16 @@ section {
 		}
 	}
 }
+.landing-page-list {
+  list-style: none;
+  padding: 0;
+  margin: 3rem 0 0;
+}
+
+.landing-page-item {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 1rem;
 </style>
