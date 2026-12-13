@@ -21,6 +21,22 @@
 
 </section>
 
+<li class="landing-page-item haunted-clock">
+  <div class="item-icon">
+    <ClockIcon />
+  </div>
+
+  <div class="item-content">
+    <h2>Eerdere behandelingen</h2>
+    <p>Bekijk je eerdere behandelingen en resultaten terug</p>
+  </div>
+
+  <a href="/behandelingen" class="item-link">
+    Bekijk behandelingen
+    <span aria-hidden="true">→</span>
+  </a>
+</li>
+
 
 
 <style>
