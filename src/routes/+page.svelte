@@ -1,6 +1,8 @@
 <script>
 	let { data } = $props();
 	import { page } from '$app/state';
+  import ClockIcon from '$lib/assets/ClockIcon.svelte';
+
 </script>
 
 
