@@ -27,7 +27,7 @@
 		gap: 24px;
 
 		width: 100%;
-		height: 200px;
+		min-height: 200px;
 
 		border-radius: 8px;
 
