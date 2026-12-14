@@ -5,17 +5,10 @@
 
 	let { activiteit, index, activityState = $bindable(0), id } = $props();
 	let isOpen = $state(false);
-	let isFirstSave = $state(true);
 	let previousState = $state(activityState);
 
 	// PATCHt de staat direct naar de database bij elke optie klik
 	$effect(() => {
-		if (isFirstSave) {
-			isFirstSave = false;
-			previousState = activityState;
-			return;
-		}
-
 		if (activityState === previousState) {
 			return;
 		}

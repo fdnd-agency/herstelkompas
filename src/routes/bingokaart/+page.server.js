@@ -31,7 +31,7 @@ export const actions = {
 		const id = formData.get('id');
 		const state = Number(formData.get('state'));
 
-		if (!id || Number.isNaN(state) || ![0, 1, 2].includes(state)) {
+		if (!id || ![0, 1, 2].includes(state)) {
 			return { success: false, message: 'Ongeldige optie.' };
 		}
 
