@@ -4,9 +4,10 @@
 	import RadioButtonGroup from "$lib/components/molecules/RadioButtonGroup.svelte";
 
 	let { activiteit, index, activityState = $bindable(0) } = $props();
+	let isOpen = $state(false);
 </script>
 
-<details class="bingokaart state-{activityState}">
+<details class="bingokaart state-{activityState}" bind:open={isOpen}>
 	<summary>
 		<Activity {activiteit} />
 	</summary>
@@ -14,7 +15,12 @@
 	<RadioButtonGroup bind:activityState {activiteit} {index} />
 
 	{#if activityState > 0}
-		<ResetButton onreset={() => (activityState = 0)} />
+		<ResetButton
+			onreset={() => {
+				activityState = 0;
+				isOpen = false;
+			}}
+		/>
 	{/if}
 </details>
 
