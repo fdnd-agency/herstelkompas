@@ -32,9 +32,9 @@ export const actions = {
 		const activiteiten = await getActiviteiten('id,label,state');
 
 		const errors = [];
+		const token = await directusAuth();
 		for (const [i, a] of activiteiten.entries()) {
 			const state = Number(formData.get(`state-${i}`) ?? a.state ?? 0);
-			const token = await directusAuth();
 			const res = await fetch(`${DIRECTUS_URL}/items/activiteit/${a.id}`, {
 				method: 'PATCH',
 				headers: {
