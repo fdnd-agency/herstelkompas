@@ -30,6 +30,11 @@ export const actions = {
 		const formData = await request.formData();
 		const id = formData.get('id');
 		const state = Number(formData.get('state'));
+
+		if (!id || Number.isNaN(state) || ![0, 1, 2].includes(state)) {
+			return { success: false, message: 'Ongeldige optie.' };
+		}
+
 		const token = await directusAuth();
 		const res = await fetch(`${DIRECTUS_URL}/items/activiteit/${id}`, {
 			method: 'PATCH',
