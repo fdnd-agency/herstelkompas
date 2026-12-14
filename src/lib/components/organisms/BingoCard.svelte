@@ -63,7 +63,7 @@
 
 	.state-2 {
 		/* gedaan - groen */
-		background-color: hsl(85, 57%, 64%);
+		background-color: var(--color-green-400);
 		border: 1px solid var(--color-green-700);
 		border-bottom: 4px solid var(--color-green-700);
 	}
