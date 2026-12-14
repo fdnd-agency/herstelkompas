@@ -3,8 +3,23 @@
 	import ResetButton from "$lib/components/atoms/ResetButton.svelte";
 	import RadioButtonGroup from "$lib/components/molecules/RadioButtonGroup.svelte";
 
-	let { activiteit, index, activityState = $bindable(0) } = $props();
+	let { activiteit, index, activityState = $bindable(0), id } = $props();
 	let isOpen = $state(false);
+	let isFirstSave = $state(true);
+
+	// PATCHt de staat direct naar de database bij elke optie klik
+	$effect(() => {
+		if (isFirstSave) {
+			isFirstSave = false;
+			return;
+		}
+
+		fetch(`?/updateState`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+			body: new URLSearchParams({ id, state: String(activityState) })
+		});
+	});
 </script>
 
 <details class="bingokaart state-{activityState}" bind:open={isOpen}>

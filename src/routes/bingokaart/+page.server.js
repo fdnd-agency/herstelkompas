@@ -26,31 +26,25 @@ export async function load() {
 }
 
 export const actions = {
-	save: async ({ request }) => {
+	updateState: async ({ request }) => {
 		const formData = await request.formData();
-
-		const activiteiten = await getActiviteiten('id,label,state');
-
-		const errors = [];
+		const id = formData.get('id');
+		const state = Number(formData.get('state'));
 		const token = await directusAuth();
-		for (const [i, a] of activiteiten.entries()) {
-			const state = Number(formData.get(`state-${i}`) ?? a.state ?? 0);
-			const res = await fetch(`${DIRECTUS_URL}/items/activiteit/${a.id}`, {
-				method: 'PATCH',
-				headers: {
-					Authorization: token,
-					'Content-Type': 'application/json'
-				},
-				body: JSON.stringify({ state })
-			});
-			if (!res.ok) errors.push(a.id);
+		const res = await fetch(`${DIRECTUS_URL}/items/activiteit/${id}`, {
+			method: 'PATCH',
+			headers: {
+				Authorization: token,
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify({ state })
+		});
+
+		if (!res.ok) {
+			return { success: false, message: 'Optie opslaan is mislukt. Probeer het opnieuw!' };
 		}
 
-		if (errors.length > 0) {
-			return { success: false, message: 'Opslaan bingokaart is mislukt. Probeer het opnieuw!' };
-		}
-
-		return { success: true, message: 'Bingokaart opgeslagen!' };
+		return { success: true, message: 'Optie opgeslagen!' };
 	}
 };
 
