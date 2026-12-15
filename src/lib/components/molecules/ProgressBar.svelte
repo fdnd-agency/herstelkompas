@@ -90,13 +90,13 @@
 		&::-webkit-progress-value {
 			border-radius: 999px;
 			background-color: var(--primary-color-dark);
-			transition: width 250ms ease;
+			transition: width 250ms ease, height 250ms ease;
 		}
 
 		&::-moz-progress-bar {
 			border-radius: 999px;
 			background-color: var(--primary-color-dark);
-			transition: width 250ms ease;
+			transition: width 250ms ease, height 250ms ease;
 		}
 	}
    }
