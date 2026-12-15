@@ -5,7 +5,8 @@
     let { data } = $props();
     const activiteiten = $derived(data.activiteiten ?? []);
     let activityStates = $state(data.activiteiten?.map((activiteit) => activiteit.state ?? 0) ?? []);
-    const afgerond = $derived(activityStates.filter((state) => state === 2).length);
+    let savedStates = $state(data.activiteiten?.map((activiteit) => activiteit.state ?? 0) ?? []);
+    const afgerond = $derived(savedStates.filter((state) => state === 2).length);
 </script>
 
 <article>
@@ -16,7 +17,7 @@
     <section class="bingo-grid">
         <h2 class="visually-hidden">Bingokaart activiteiten</h2>
         {#each activiteiten as activiteit, i}
-            <BingoCard activiteit={activiteit.label} bind:activityState={activityStates[i]} index={i} id={activiteit.id} />
+           <BingoCard activiteit={activiteit.label} bind:activityState={activityStates[i]} onsaved={(state) => (savedStates[i] = state)} index={i} id={activiteit.id}/>
         {/each}
     </section>
 </article>

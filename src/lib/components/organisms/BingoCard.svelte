@@ -5,7 +5,7 @@
 	import Spinner from "$lib/components/atoms/Spinner.svelte";
 	import CheckIcon from "$lib/assets/CheckIcon.svelte";
 
-	let { activiteit, index, activityState = $bindable(0), id } = $props();
+	let { activiteit, index, activityState = $bindable(0), id, onsaved } = $props();
 	let isOpen = $state(false);
 	let previousState = $state(activityState);
 	let isSaving = $state(false);
@@ -20,21 +20,27 @@
 			return;
 		}
 		previousState = activityState;
+		const submittedState = activityState;
 		isSaving = true;
 
 		fetch(`?/updateState`, {
 			method: "POST",
 			headers: { "Content-Type": "application/x-www-form-urlencoded" },
-			body: new URLSearchParams({ id, state: String(activityState) }),
-		}).then(() => {
-			// Pas als de request klaar is de kaartkleur toepassen
-			savedState = activityState;
+			body: new URLSearchParams({ id, state: String(submittedState) }),
+		}).then((response) => {
+			if (response.ok) {
+				// Pas als de request klaar is de kaartkleur en voortgang toepassen
+				savedState = submittedState;
+				onsaved?.(submittedState);
+				// Toon een vinkje als response success is
+				showSuccess = true;
+				setTimeout(() => {
+					showSuccess = false;
+				}, 3000);
+			}
 			isSaving = false;
-			// Toon een vinkje als response success is
-			showSuccess = true;
-			setTimeout(() => {
-				showSuccess = false;
-			}, 3000);
+		}).catch(() => {
+			isSaving = false;
 		});
 	});
 </script>
