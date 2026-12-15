@@ -8,18 +8,12 @@
     const afgerond = $derived(activityStates.filter((state) => state === 2).length);
 </script>
 
-<article>
-    <section class="bingo-progress">
-        <ProgressBar current={afgerond} total={activiteiten.length} />
-    </section>
-    
-    <section class="bingo-grid">
-        {#each activiteiten as activiteit, i}
-            <BingoCard bind:activityState={activityStates[i]} activiteit={activiteit.label} index={i} />
-        {/each}
-    </section>
-</article>
-    
+<section class="bingo-grid">
+    <h2 class="visually-hidden">Bingokaart activiteiten</h2>
+    {#each activiteiten as activiteit, i}
+        <BingoCard activiteit={activiteit.label} activityState={activiteit.state} index={i} id={activiteit.id} />
+    {/each}
+</section>
 
 <style>
     article {
@@ -47,14 +41,15 @@
 
     /* mobile first */
     .bingo-grid {
-        width: max-content;
-        height: max-content;
+        margin-top: 40px;
+        width: 100%;
         display: grid;
         grid-template-columns: repeat(1, 1fr);
         gap: 20px;
 
         /* tablet */
-        @media (width >= 668px) {
+        @media (width >= 768px) {
+            width: max-content;
             grid-template-columns: repeat(2, 1fr);
         }
 

@@ -3,7 +3,6 @@
     import { page } from "$app/state";
     import { FileDescInput } from "$lib";
     import BingoGrid from "$lib/components/templates/BingoGrid.svelte";
-    import Button from "$lib/components/atoms/Button.svelte";
 </script>
 
 <svelte:head>
@@ -13,10 +12,9 @@
     <h1>Bingokaart</h1>
     <p class="subtitle">Jouw tempo, onze steun.</p>
 </header>
-<form method="POST" action="?/save" class="bingo-form">
+<div class="bingo-grid-wrapper">
     <BingoGrid {data} />
-    <Button label="Opslaan" />
-</form>
+</div>
 
 <style>
     .page-header {
@@ -24,11 +22,9 @@
         margin-bottom: 15px;
     }
 
-    .bingo-form {
+    .bingo-grid-wrapper {
         display: flex;
         flex-direction: column;
-        justify-content: center;
         align-items: center;
-        gap: 30px;
     }
 </style>

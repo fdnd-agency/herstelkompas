@@ -8,9 +8,8 @@
 		name="state-{index}"
 		{value}
 		bind:group
-		onclick={(event) => event.stopPropagation()}
 	/>
-	{label}
+	<span class="label">{label}</span>
 </label>
 
 <style>
@@ -20,6 +19,12 @@
         gap: 5px;
         align-items: center;
         border: none;
+    }
+
+    .label {
+        font: var(--font-medium);
+        color: var(--color-black);
+        font-size: var(--text-size-sm);
     }
 
     input {
@@ -43,15 +48,15 @@
     /* `Niet gedaan` (value 0) — donkergrijs */
     .value-0 {
         input {
-            border-color: var(--color-neutral-dark);
+            border-color: var(--color-neutral-700);
         }
 
         input:checked {
-            background-color: var(--color-neutral-dark);
+            background-color: var(--color-neutral-700);
         }
     }
 
-    /* Verberg de `Niet gedaan`-optie wanneer JS actief is */
+    /* Verberg de `Niet gedaan` optie wanneer JS actief is */
     @media (scripting: enabled) {
         .value-0 {
             display: none;
