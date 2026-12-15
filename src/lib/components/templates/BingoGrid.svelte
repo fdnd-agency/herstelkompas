@@ -70,13 +70,13 @@
             margin-inline: auto;
 		}
 
-		@media (width >= 900px) {
+		@media (width >= 916px) {
 			width: max-content;
             grid-template-columns: repeat(2, 1fr);
 		}
 
         /* desktop */
-        @media (width >= 1170px) {
+        @media (width >= 1186px) {
             grid-template-columns: repeat(3, 1fr);
         }
     }

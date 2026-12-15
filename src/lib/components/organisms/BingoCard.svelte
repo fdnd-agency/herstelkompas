@@ -80,7 +80,7 @@
 			position: relative;
 			width: 100%;
 		}
-		@media (width >= 900px) {
+		@media (width >= 916px) {
 			width: 250px;
 		}
 	}
