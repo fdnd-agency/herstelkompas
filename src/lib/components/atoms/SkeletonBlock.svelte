@@ -1,6 +1,12 @@
+<script>
+  let { width = '100%', height = '1rem' } = $props();
+</script>
+
 <span
   class="skeleton-block"
-></span>
+  style:width={width}
+  style:height={height}
+ ></span>
 
 <style>
   .skeleton-block {
