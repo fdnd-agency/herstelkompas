@@ -8,12 +8,18 @@
     const afgerond = $derived(activityStates.filter((state) => state === 2).length);
 </script>
 
-<section class="bingo-grid">
-    <h2 class="visually-hidden">Bingokaart activiteiten</h2>
-    {#each activiteiten as activiteit, i}
-        <BingoCard activiteit={activiteit.label} activityState={activiteit.state} index={i} id={activiteit.id} />
-    {/each}
-</section>
+<article>
+    <section class="bingo-progress">
+        <ProgressBar current={afgerond} total={activiteiten.length} />
+    </section>
+
+    <section class="bingo-grid">
+        <h2 class="visually-hidden">Bingokaart activiteiten</h2>
+        {#each activiteiten as activiteit, i}
+            <BingoCard activiteit={activiteit.label} activityState={activiteit.state} index={i} id={activiteit.id} />
+        {/each}
+    </section>
+</article>
 
 <style>
     article {
@@ -21,14 +27,15 @@
         grid-template-columns: 50px minmax(0, 1fr);
         gap: 8px;
         width: 100%;
-        max-width: 700px;
+        max-width: 800px;
+        
 
     /* mobile first */
         .bingo-progress {
             min-width: 0;
         }
         /* tablet */
-        @media (width >= 400px) {
+        @media (width >= 440px) {
             grid-template-columns: 160px minmax(0, 1fr);
             gap: 20px;
         }
@@ -41,20 +48,35 @@
 
     /* mobile first */
     .bingo-grid {
-        margin-top: 40px;
+        margin-top: 20px;
         width: 100%;
         display: grid;
         grid-template-columns: repeat(1, 1fr);
         gap: 20px;
+        margin-inline: auto;
 
         /* tablet */
-        @media (width >= 768px) {
+        @media (width >= 720px) {
             width: max-content;
             grid-template-columns: repeat(2, 1fr);
         }
 
+        @media (width >= 850px) {
+			margin-top: 20px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 20px;
+            margin-inline: auto;
+		}
+
+		@media (width >= 900px) {
+			width: max-content;
+            grid-template-columns: repeat(2, 1fr);
+		}
+
         /* desktop */
-        @media (width >= 1150px) {
+        @media (width >= 1170px) {
             grid-template-columns: repeat(3, 1fr);
         }
     }

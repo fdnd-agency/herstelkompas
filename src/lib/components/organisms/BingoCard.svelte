@@ -73,7 +73,14 @@
 		position: relative;
 		width: 100%;
 
-		@media (width >= 768px) {
+		@media (width >= 720px) {
+			width: 250px;
+		}
+		@media (width >= 850px) {
+			position: relative;
+			width: 100%;
+		}
+		@media (width >= 900px) {
 			width: 250px;
 		}
 	}

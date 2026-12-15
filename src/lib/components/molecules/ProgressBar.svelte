@@ -35,7 +35,7 @@
 				white-space: normal;
 			}
 
-		@media (width >= 400px) {
+		@media (width >= 440px) {
 				display: flex;
 				flex-direction: column;
 				align-items: flex-start;
