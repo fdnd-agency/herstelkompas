@@ -3,6 +3,7 @@
   import StatusMessage from '$lib/components/molecules/StatusMessage.svelte';
   import { beforeNavigate, afterNavigate } from '$app/navigation';
   import { onDestroy } from 'svelte';
+  import SkeletonLoader from '$lib/components/organisms/SkeletonLoader.svelte';
 
   export let data;
 
@@ -121,6 +122,8 @@
     <span>Beschrijving</span>
     <span>Datum</span>
   </header>
+
+  <SkeletonLoader />
 
   <!-- Treatments list -->
   <ul class="treatment-list" role="list">
