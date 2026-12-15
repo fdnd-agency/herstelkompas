@@ -2,3 +2,13 @@
   <SkeletonBlock width={descriptionWidth} />
   <SkeletonBlock width="100%" />
 </li>
+
+<style>
+  .skeleton-row {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+  }
+</style>
