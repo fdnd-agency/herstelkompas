@@ -26,49 +26,30 @@ export async function load() {
 }
 
 export const actions = {
-	save: async ({ request }) => {
+	updateState: async ({ request }) => {
 		const formData = await request.formData();
+		const id = formData.get('id');
+		const state = Number(formData.get('state'));
+
+		if (!id || ![0, 1, 2].includes(state)) {
+			return { success: false, message: 'Ongeldige optie.' };
+		}
+
 		const token = await directusAuth();
-
-		const activiteiten = await getActiviteiten('label');
-
-		const bingokaart = activiteiten.map((a, i) => {
-			const state = Number(formData.get(`state-${i}`) ?? 0);
-			return { activiteit: a.label, checked: state > 0 };
+		const res = await fetch(`${DIRECTUS_URL}/items/activiteit/${id}`, {
+			method: 'PATCH',
+			headers: {
+				Authorization: token,
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify({ state })
 		});
 
-		const today = new Date().toISOString().slice(0, 19);
-
-		const res = await fetch(
-			`${DIRECTUS_URL}/items/behandeling?filter[datum][_gte]=${today}&limit=1&sort=-datum`,
-			{ headers: { Authorization: token } }
-		);
-		const bestaande = (await res.json()).data?.[0];
-
-		const saveBody = { ...bingokaart };
-
-		if (!bestaande) {
-			saveBody.beschrijving = 'N.v.t.';
-			saveBody.datum = today;
+		if (!res.ok) {
+			return { success: false, message: 'Optie opslaan is mislukt. Probeer het opnieuw!' };
 		}
 
-		const url = `${DIRECTUS_URL}/items/behandeling`;
-		let urlWithId = url;
-		let method = 'POST';
-		if (bestaande) {
-			urlWithId = `${url}/${bestaande.id}`;
-			method = 'PATCH';
-		}
-
-		const saveRes = await fetch(urlWithId, {
-			method,
-			headers: { Authorization: token, 'Content-Type': 'application/json' },
-			body: JSON.stringify(saveBody)
-		});
-		if (!saveRes.ok) {
-			return { success: false, message: 'Opslaan bingokaart is mislukt. Probeer het opnieuw!' };
-		}
-
-		return { success: true, message: 'Bingokaart opgeslagen!' };
+		return { success: true, message: 'Optie opgeslagen!' };
 	}
 };
+
