@@ -1,3 +1,9 @@
+<script>
+  import SkeletonBlock from '$lib/components/atoms/SkeletonBlock.svelte';
+
+  let { descriptionWidth = '80%' } = $props();
+</script>
+
 <li class="skeleton-row">
   <SkeletonBlock width={descriptionWidth} />
   <SkeletonBlock width="100%" />
