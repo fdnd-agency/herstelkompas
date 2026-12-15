@@ -4,11 +4,11 @@
 	const max = $derived(Math.max(total, 1));
 </script>
 
-<section aria-label={label}>
-	<figure>
+<section>
+	<legend class="visually-hidden">
 		<h2>{label}</h2>
 		<span>{progress} van {total}</span>
-	</figure>
+	</legend>
 	<progress value={progress} max={max}>
 		{progress} van {total}
 	</progress>
@@ -23,8 +23,7 @@
 		background-color: var(--color-blue-tint);
 		color: var(--primary-color-dark);
 
-		figure {
-			display: none;
+		legend {
 			font-size: var(--text-size-sm);
 			font-weight: var(--font-weight-semibold);
 
@@ -34,6 +33,7 @@
 			span {
 				white-space: normal;
 			}
+			
 
 		@media (width >= 440px) {
 				display: flex;
@@ -50,6 +50,18 @@
 				gap: 16px;
 			}
 	    }
+
+		.visually-hidden {
+				@media (width >= 440px) {
+				clip: auto;
+				clip-path: none;
+				height: auto;
+				overflow: visible;
+				position: static;
+				white-space: normal;
+				width: auto;
+			}
+		}
 
 	@supports (writing-mode: vertical-lr) {
 		progress {
