@@ -1,5 +1,5 @@
 <script>
-  let { width = '100%', height = '1rem' } = $props();
+  let { width = '100%', height = '3rem' } = $props();
 </script>
 
 <span
