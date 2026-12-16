@@ -61,7 +61,7 @@
 			<Activity {activiteit} />
 		</summary>
 
-		<RadioButtonGroup bind:activityState {activiteit} {index} />
+		<RadioButtonGroup bind:activityState {activiteit} {index} {id} />
 
 		{#if savedState > 0}
 			<ResetButton
