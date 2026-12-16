@@ -5,10 +5,10 @@
 </script>
 
 <section>
-	<legend class="visually-hidden">
+	<div class="visually-hidden">
 		<h2>{label}</h2>
 		<span>{progress} van {total}</span>
-	</legend>
+	</div>
 	<progress value={progress} max={max}>
 		{progress} van {total}
 	</progress>
@@ -23,7 +23,7 @@
 		background-color: var(--color-blue-tint);
 		color: var(--primary-color-dark);
 
-		legend {
+		div {
 			font-size: var(--text-size-sm);
 			font-weight: var(--font-weight-semibold);
 

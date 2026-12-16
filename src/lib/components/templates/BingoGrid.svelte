@@ -6,12 +6,12 @@
     const activiteiten = $derived(data.activiteiten ?? []);
     let activityStates = $state(data.activiteiten?.map((activiteit) => activiteit.state ?? 0) ?? []);
     let savedStates = $state(data.activiteiten?.map((activiteit) => activiteit.state ?? 0) ?? []);
-    const afgerond = $derived(savedStates.filter((state) => state === 2).length);
+    const processed = $derived(savedStates.filter((state) => state === 2).length);
 </script>
 
 <article>
     <section class="bingo-progress">
-        <ProgressBar current={afgerond} total={activiteiten.length} />
+        <ProgressBar current={processed} total={activiteiten.length} />
     </section>
 
     <section class="bingo-grid">
@@ -49,7 +49,6 @@
 
     /* mobile first */
     .bingo-grid {
-        margin-top: 20px;
         width: 100%;
         display: grid;
         grid-template-columns: repeat(1, 1fr);
