@@ -1,6 +1,7 @@
 <script>
     import BingoCard from "$lib/components/organisms/BingoCard.svelte";
     import ProgressBar from "$lib/components/molecules/ProgressBar.svelte";
+    import BingoButton from "$lib/components/atoms/BingoButton.svelte";
 
     let { data } = $props();
     const activiteiten = $derived(data.activiteiten ?? []);
@@ -14,12 +15,16 @@
         <ProgressBar current={processed} total={activiteiten.length} />
     </section>
 
-    <section class="bingo-grid">
-        <h2 class="visually-hidden">Bingokaart activiteiten</h2>
-        {#each activiteiten as activiteit, i}
-           <BingoCard activiteit={activiteit.label} bind:activityState={activityStates[i]} onsaved={(state) => (savedStates[i] = state)} index={i} id={activiteit.id}/>
-        {/each}
-    </section>
+    <form method="POST" action="?/updateState">
+        <section class="bingo-grid">
+            <h2 class="visually-hidden">Bingokaart activiteiten</h2>
+            {#each activiteiten as activiteit, i}
+               <BingoCard activiteit={activiteit.label} bind:activityState={activityStates[i]} onsaved={(state) => (savedStates[i] = state)} index={i} id={activiteit.id}/>
+            {/each}
+        </section>
+
+        <BingoButton />
+    </form>
 </article>
 
 <style>
@@ -79,5 +84,12 @@
         @media (width >= 1186px) {
             grid-template-columns: repeat(3, 1fr);
         }
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
     }
 </style>
