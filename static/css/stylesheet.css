@@ -116,6 +116,8 @@
   --primary-color-dark: var(--color-primary-700);
   --primary-color-light: var(--color-primary-600);
   --color-blue-tint: hsl(212, 100%, 96.3%);
+  --color-blue-tint-dark: hsl(212, 100%, 88%);
+  
 
   /* Neutraal */
   --color-neutral-darker: var(--color-neutral-900);

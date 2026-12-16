@@ -1,11 +1,11 @@
 <script>
-	let { value, label, index, group = $bindable() } = $props();
+	let { value, label, index, id, group = $bindable() } = $props();
 </script>
 
 <label class="bingokaart-radiobutton value-{value}">
 	<input
 		type="radio"
-		name="state-{index}"
+		name="state-{id}"
 		{value}
 		bind:group
 	/>
