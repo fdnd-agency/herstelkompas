@@ -14,18 +14,21 @@
   let navigationId = 0;
 
   // Controleer of de gebruiker filtert of sorteert
-  function isFilterSortNavigation(from, to) {
-    return (
-      from?.url.pathname === '/behandelingen' &&
-      to?.url.pathname === '/behandelingen' &&
+ function isFilterSortNavigation(from, to) {
+  return (
+    from?.url.pathname === '/behandelingen' &&
+    to?.url.pathname === '/behandelingen' &&
+    (
       (
+        to.url.searchParams.has('periode') &&
         from.url.searchParams.get('periode') !==
-        to.url.searchParams.get('periode') ||
-        from.url.searchParams.get('sort') !==
-        to.url.searchParams.get('sort')
-      )
-    );
-  }
+        to.url.searchParams.get('periode')
+      ) ||
+      from.url.searchParams.get('sort') !==
+      to.url.searchParams.get('sort')
+    )
+  );
+}
 
   // Controleer de status van de server
   async function checkServerStatus(promise) {
