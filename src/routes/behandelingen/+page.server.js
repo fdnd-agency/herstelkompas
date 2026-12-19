@@ -1,4 +1,4 @@
-export async function load({ url, fetch }) {
+export async function load({ url, fetch, isDataRequest }) {
 
   const sortering = url.searchParams.get('sort');
   const periode = url.searchParams.get('periode');
@@ -40,9 +40,11 @@ export async function load({ url, fetch }) {
     }
   }
 
-  return {
-    resultaat: getBehandelingen(),
-    periode,
-    sortering
-  };
+return {
+  resultaat: isDataRequest
+    ? getBehandelingen()
+    : await getBehandelingen(),
+  periode,
+  sortering
+};
 }
