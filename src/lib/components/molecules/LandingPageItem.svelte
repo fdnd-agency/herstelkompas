@@ -16,3 +16,12 @@
     {linkText}
   />
 </li>
+
+<style>
+  .landing-page-item {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+  }
+</style>
