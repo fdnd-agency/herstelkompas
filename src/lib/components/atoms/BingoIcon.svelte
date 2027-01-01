@@ -22,3 +22,16 @@
     <rect x="56" y="54" width="14" height="14" rx="1" />
   </g>
 </svg>
+
+<style>
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  rect {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+</style>
