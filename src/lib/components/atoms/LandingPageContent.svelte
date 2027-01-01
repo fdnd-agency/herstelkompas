@@ -8,7 +8,8 @@
     <p>{description}</p>
   </div>
 
-  <a class="item-link" href={href}>
-    {linkText}
-  </a>
+<a class="item-link" href={href}>
+  {linkText}
+  <span aria-hidden="true">→</span>
+</a>
 </div>
