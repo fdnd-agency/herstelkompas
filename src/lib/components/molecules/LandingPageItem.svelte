@@ -25,6 +25,8 @@
     gap: 1rem;
     padding: 1.5rem 1rem;
 border-top: 1px solid var(--color-neutral-400);
+ container-type: inline-size;
+  container-name: landing-item;
   }
 
   .item-icon {
