@@ -33,5 +33,11 @@
   rect {
     transform-box: fill-box;
     transform-origin: center;
+
+    --distance: 8px;
+    --rotation: 15deg;
+    --delay: 0.2s;
   }
+
+ 
 </style>
