@@ -33,5 +33,8 @@ border-top: 1px solid var(--color-neutral-400);
   display: flex;
   align-items: center;
   justify-content: center;
+    @container landing-item (min-width: 40rem) {
+      width: 5rem;
+    }
 }
 </style>
