@@ -23,5 +23,7 @@
     grid-template-columns: 4rem minmax(0, 1fr);
     align-items: center;
     gap: 1rem;
+    padding: 1.5rem 1rem;
+border-top: 1px solid var(--color-neutral-400);
   }
 </style>
