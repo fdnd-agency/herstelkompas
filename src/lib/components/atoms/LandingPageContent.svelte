@@ -1,5 +1,5 @@
 <script>
-  let { title, description } = $props();
+  let { title, description, href, linkText } = $props();
 </script>
 
 <div class="item-content">
@@ -7,4 +7,8 @@
     <h2>{title}</h2>
     <p>{description}</p>
   </div>
+
+  <a class="item-link" href={href}>
+    {linkText}
+  </a>
 </div>
