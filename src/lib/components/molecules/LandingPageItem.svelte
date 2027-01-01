@@ -26,4 +26,10 @@
     padding: 1.5rem 1rem;
 border-top: 1px solid var(--color-neutral-400);
   }
+
+  .item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 </style>
